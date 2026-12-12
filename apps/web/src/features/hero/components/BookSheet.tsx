@@ -1,13 +1,6 @@
-import Link from 'next/link';
-import { type ReactNode, useCallback, useLayoutEffect, useRef } from 'react';
+import { useCallback, useLayoutEffect, useRef } from 'react';
 
-import {
-  describeBook,
-  DIVISION_LABELS,
-  formatChapters,
-  getBookAt,
-  TESTAMENT_LABELS,
-} from '@/shared/bible';
+import { getBookAt } from '@/shared/bible';
 import { Logo } from '@/shared/components/Logo';
 
 import { playInkReveal } from '../engine/InkReveal';
@@ -25,7 +18,7 @@ import {
   TEXT_RISE_MS,
   TEXT_RISE_STAGGER_MS,
 } from '../engine/SheetMotion';
-import { BookPoster } from './BookPoster';
+import { BookDetail } from './BookDetail';
 
 interface BookSheetProps {
   readonly bookIndex: number | null;
@@ -37,14 +30,6 @@ interface BookSheetProps {
 /** Sem capa para medir, a folha nasce de um ponto no centro da tela. */
 function resolveOrigin(rect: DOMRect | null): SheetRect {
   return rect ?? { top: window.innerHeight / 2, left: window.innerWidth / 2, width: 0, height: 0 };
-}
-
-function SheetLine({ children }: { readonly children: ReactNode }) {
-  return (
-    <div className="book-sheet-mask" data-sheet-line="">
-      <div>{children}</div>
-    </div>
-  );
 }
 
 export function BookSheet({ bookIndex, reducedMotion, getOriginRect, onClosed }: BookSheetProps) {
@@ -117,8 +102,8 @@ export function BookSheet({ bookIndex, reducedMotion, getOriginRect, onClosed }:
   return (
     <dialog
       ref={dialogRef}
-      className="book-sheet"
-      aria-labelledby="book-sheet-title"
+      aria-labelledby="book-detail-title"
+      className="fixed inset-0 m-0 size-full max-h-none max-w-none overflow-hidden border-0 bg-sheet pt-27.5 pr-[6vw] pb-14 pl-[7vw] text-ink backdrop:bg-transparent max-md:overflow-y-auto max-md:px-5.5 max-md:pt-21 max-md:pb-10"
       onCancel={(event) => {
         event.preventDefault();
         requestClose();
@@ -127,49 +112,19 @@ export function BookSheet({ bookIndex, reducedMotion, getOriginRect, onClosed }:
     >
       {book && (
         <>
-          <button type="button" className="book-sheet-close label label-box" onClick={requestClose}>
+          <button
+            type="button"
+            className="label label-box absolute top-7.75 left-8 z-10 max-md:top-5.25 max-md:left-4"
+            onClick={requestClose}
+          >
             Fechar
           </button>
 
-          <div className="book-sheet-logo">
+          <div className="pointer-events-none absolute inset-x-0 top-0 flex h-21 items-center justify-center max-md:h-16">
             <Logo />
           </div>
 
-          <div className="book-sheet-body">
-            <div className="book-sheet-text">
-              <SheetLine>
-                <p className="label font-medium text-cobalt">
-                  {book.transliteration} / <bdi className="normal-case">{book.originalName}</bdi>
-                </p>
-              </SheetLine>
-              <SheetLine>
-                <h2 id="book-sheet-title" className="book-sheet-title">
-                  {book.name}
-                </h2>
-              </SheetLine>
-              <SheetLine>
-                <p className="label text-muted">
-                  {formatChapters(book.chapters)} / {DIVISION_LABELS[book.division]} /{' '}
-                  {TESTAMENT_LABELS[book.testament]}
-                </p>
-              </SheetLine>
-              <SheetLine>
-                <p className="book-sheet-summary">{describeBook(book)}</p>
-              </SheetLine>
-              <SheetLine>
-                <p className="book-sheet-credit">
-                  Autoria segundo a tradição: {book.traditionalAuthor}.
-                </p>
-              </SheetLine>
-              <SheetLine>
-                <Link href={`/esbocos/novo?livro=${book.slug}`} className="book-sheet-cta label">
-                  Criar esboço
-                </Link>
-              </SheetLine>
-            </div>
-
-            <BookPoster book={book} inkRef={inkRef} />
-          </div>
+          <BookDetail book={book} inkRef={inkRef} />
         </>
       )}
     </dialog>

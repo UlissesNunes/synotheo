@@ -173,10 +173,7 @@ export function useShelfEngine({
           suppressClickRef.current = false;
           return;
         }
-        const virtualIndex = readVirtualIndex(event.target);
-        if (virtualIndex !== null) {
-          engineRef.current?.selectTape(virtualIndex);
-        }
+        engineRef.current?.handleClick(readVirtualIndex(event.target));
       },
       onWheel: (event) => {
         engineRef.current?.wheel(event.deltaX, event.deltaY);

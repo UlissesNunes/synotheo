@@ -186,6 +186,23 @@ export class ShelfEngine {
     this.target = Math.round(this.target + relativeIndex);
   }
 
+  /**
+   * Clique em qualquer ponto da estante. Usa a mesma regra do cursor:
+   * se o disco "ABRIR" está visível, abre; senão, traz a lombada clicada ao centro.
+   */
+  handleClick(virtualIndex: number | null): void {
+    if (this.isOpen) return;
+
+    if (this.onCover) {
+      this.target = Math.round(this.target);
+      this.options.onOpenRequest();
+      return;
+    }
+    if (virtualIndex !== null) {
+      this.selectTape(virtualIndex);
+    }
+  }
+
   setOpen(isOpen: boolean): void {
     this.isOpen = isOpen;
     if (isOpen) {

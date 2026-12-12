@@ -29,7 +29,7 @@ export function BookPoster({ book, inkRef }: BookPosterProps) {
   return (
     <svg
       viewBox={`0 0 ${POSTER_WIDTH} ${POSTER_HEIGHT}`}
-      className="book-poster"
+      className="aspect-474/900 h-[min(100%,78vh)] justify-self-center max-md:order-first max-md:h-[46svh]"
       aria-hidden="true"
     >
       <defs>
@@ -57,14 +57,19 @@ export function BookPoster({ book, inkRef }: BookPosterProps) {
       <g clipPath="url(#poster-clip)" mask="url(#ink-mask)">
         <rect width={POSTER_WIDTH} height={POSTER_HEIGHT} fill={art.background} />
 
-        <text x={PADDING} y="70" className="poster-kicker" fill={art.accent}>
+        <text
+          x={PADDING}
+          y="70"
+          className="font-sans text-[15px] font-semibold tracking-[0.3em]"
+          fill={art.accent}
+        >
           SYNOPSIS THEOLOGICA
         </text>
 
         <text
           x={PADDING}
           y={firstBaseline}
-          className="poster-title"
+          className="font-serif tracking-tight"
           fill={art.ink}
           fontSize={titleSize}
         >
@@ -75,10 +80,20 @@ export function BookPoster({ book, inkRef }: BookPosterProps) {
           ))}
         </text>
 
-        <text x={PADDING} y={lastBaseline + 52} className="poster-original" fill={art.accent}>
+        <text
+          x={PADDING}
+          y={lastBaseline + 52}
+          className="font-sans text-[30px] font-medium"
+          fill={art.accent}
+        >
           {book.originalName}
         </text>
-        <text x={PADDING} y={lastBaseline + 88} className="poster-theme" fill={art.ink}>
+        <text
+          x={PADDING}
+          y={lastBaseline + 88}
+          className="font-serif text-[23px] italic"
+          fill={art.ink}
+        >
           {book.theme}
         </text>
 
@@ -93,7 +108,12 @@ export function BookPoster({ book, inkRef }: BookPosterProps) {
           <OrnamentShape division={book.division} />
         </g>
 
-        <text x={PADDING} y="850" className="poster-footer" fill={art.ink}>
+        <text
+          x={PADDING}
+          y="850"
+          className="font-sans text-base font-semibold tracking-[0.08em]"
+          fill={art.ink}
+        >
           {book.chapters} CAP.
         </text>
         <rect
@@ -105,7 +125,13 @@ export function BookPoster({ book, inkRef }: BookPosterProps) {
           stroke={art.ink}
           strokeWidth="1.5"
         />
-        <text x="397" y="848" textAnchor="middle" className="poster-footer" fill={art.ink}>
+        <text
+          x="397"
+          y="848"
+          textAnchor="middle"
+          className="font-sans text-base font-semibold tracking-[0.08em]"
+          fill={art.ink}
+        >
           {book.abbreviation.toUpperCase()}
         </text>
       </g>

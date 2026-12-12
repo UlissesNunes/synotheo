@@ -111,7 +111,12 @@
   }
 }
 
-/* Botão de play */
+/*
+ * Botão de play. Fica no CSS por dois motivos: a posição depende da geometria
+ * da estante (--d, --shelf-h), e o motor escreve `transform: scale()` nele.
+ * A classe scale-0 do Tailwind usa a propriedade `scale`, que se multiplicaria
+ * com o transform do motor e deixaria o botão invisível para sempre.
+ */
 .hero-play {
   position: absolute;
   top: calc(50% + var(--shelf-h) * 0.36);
@@ -130,63 +135,13 @@
   cursor: var(--cursor-pointer);
 }
 
-/* Disco "Abrir" sobre a capa */
+/*
+ * Esconde a seta do sistema enquanto o disco "ABRIR" está visível.
+ * Não tem equivalente legível em Tailwind: é uma regra sobre a página inteira.
+ */
 @media (pointer: fine) {
   html:has(.hero-cursor[data-state='open']),
   html:has(.hero-cursor[data-state='open']) * {
     cursor: none;
   }
-}
-
-.hero-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 100;
-  width: 64px;
-  height: 64px;
-  margin: -32px 0 0 -32px;
-  pointer-events: none;
-}
-
-.hero-cursor:not([data-visible]) {
-  visibility: hidden;
-}
-
-@media (pointer: coarse) {
-  .hero-cursor {
-    display: none;
-  }
-}
-
-.hero-cursor-disc {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background-color: var(--color-cobalt);
-  transform: scale(0);
-  transition: transform 0.4s var(--ease-paper);
-}
-
-.hero-cursor-label {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-sans);
-  font-size: 9px;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #fff;
-  transform: scale(0);
-  transition: transform 0.35s var(--ease-paper);
-}
-
-.hero-cursor[data-state='open'] .hero-cursor-disc,
-.hero-cursor[data-state='open'] .hero-cursor-label {
-  transform: scale(1);
 }
