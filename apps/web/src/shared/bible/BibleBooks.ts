@@ -630,10 +630,13 @@ const BOOK_ROWS = [
   ],
 ] as const satisfies readonly BookRow[];
 
-/** União com os 66 slugs válidos: 'genesis' | 'exodo' | ... | 'apocalipse'. */
-export type BookSlug = (typeof BOOK_ROWS)[number][0];
+/** Uma linha da tabela acima, com cada valor exato (ex.: slug 'genesis', não string). */
+type BookRowData = (typeof BOOK_ROWS)[number];
 
-function toBook(row: BookRow, index: number): BibleBook {
+/** União com os 66 slugs válidos: 'genesis' | 'exodo' | ... | 'apocalipse'. */
+export type BookSlug = BookRowData[0];
+
+function toBook(row: BookRowData, index: number): BibleBook {
   const [
     slug,
     name,
@@ -666,4 +669,5 @@ function toBook(row: BookRow, index: number): BibleBook {
 }
 
 export const BIBLE_BOOKS: readonly BibleBook[] = BOOK_ROWS.map(toBook);
+
 export const TOTAL_CHAPTERS = BIBLE_BOOKS.reduce((sum, book) => sum + book.chapters, 0);

@@ -2,29 +2,38 @@
 
 import '../styles/HeroChrome.css';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 
 import { formatChapters, getBookAt, getFirstBookIndex } from '@/shared/bible';
 import { usePrefersReducedMotion } from '@/shared/hooks/UsePrefersReducedMotion';
 
 import { useCaptionQueue } from '../hooks/UseCaptionQueue';
+import { useRequestedBookIndex } from '../hooks/UseRequestedBook';
+import { useSheetHistory } from '../hooks/UseSheetHistory';
 import { useShelfEngine } from '../hooks/UseShelfEngine';
-import { BookSheet } from './BookSheet';
+import { BookSheet, type BookSheetHandle } from './BookSheet';
 import { DivisionTabs } from './DivisionTabs';
 import { HeroCursor } from './HeroCursor';
 import { Shelf } from './Shelf';
 import { ShelfArrows } from './ShelfArrows';
 import { ShelfCaption } from './ShelfCaption';
 
-const INITIAL_INDEX = 0;
+/** Sem ?livro= no endereço, a estante abre em Gênesis. */
+const DEFAULT_INDEX = 0;
 
 export function HeroSection() {
   const reducedMotion = usePrefersReducedMotion();
-  const caption = useCaptionQueue(INITIAL_INDEX);
+  const initialIndex = useRequestedBookIndex() ?? DEFAULT_INDEX;
+  const caption = useCaptionQueue(initialIndex);
+
   const [sheetIndex, setSheetIndex] = useState<number | null>(null);
+  const sheetRef = useRef<BookSheetHandle>(null);
+  const sheetHistory = useSheetHistory(() => {
+    sheetRef.current?.close();
+  });
 
   const { sectionRef, stageRef, probeRef, playRingRef, handlers, controls } = useShelfEngine({
-    initialIndex: INITIAL_INDEX,
+    initialIndex,
     onActiveChange: caption.show,
     onOpenRequest: openSheet,
   });
@@ -33,12 +42,14 @@ export function HeroSection() {
     if (sheetIndex !== null) return;
     controls.setOpen(true);
     setSheetIndex(caption.activeIndex);
+    sheetHistory.push(getBookAt(caption.activeIndex).slug);
   }
 
   const handleSheetClosed = useCallback(() => {
     setSheetIndex(null);
     controls.setOpen(false);
-  }, [controls]);
+    sheetHistory.release();
+  }, [controls, sheetHistory]);
 
   const activeBook = getBookAt(caption.activeIndex);
 
@@ -75,6 +86,7 @@ export function HeroSection() {
       <HeroCursor />
 
       <BookSheet
+        ref={sheetRef}
         bookIndex={sheetIndex}
         reducedMotion={reducedMotion}
         getOriginRect={controls.getCoverRect}

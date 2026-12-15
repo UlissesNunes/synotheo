@@ -12,5 +12,12 @@ export {
 } from './Bible';
 export { BIBLE_BOOKS, type BookSlug, TOTAL_CHAPTERS } from './BibleBooks';
 export { describeBook, formatChapters } from './BibleFormat';
-export { getBookAt, getBookBySlug, getFirstBookIndex, isBookSlug } from './BibleQueries';
+export {
+  type BookNeighbors,
+  getBookAt,
+  getBookBySlug,
+  getFirstBookIndex,
+  getNeighbors,
+  isBookSlug,
+} from './BibleQueries';
 export { DIVISION_LABELS, TESTAMENT_LABELS } from './Divisions';

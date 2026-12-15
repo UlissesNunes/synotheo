@@ -1,9 +1,9 @@
-import { useCallback, useLayoutEffect, useRef } from 'react';
+import { type Ref, useCallback, useImperativeHandle, useLayoutEffect, useRef } from 'react';
 
 import { getBookAt } from '@/shared/bible';
 import { Logo } from '@/shared/components/Logo';
 
-import { playInkReveal } from '../engine/InkReveal';
+import { playDetailReveal } from '../engine/DetailReveal';
 import {
   coverFrame,
   FULL_SHEET,
@@ -13,14 +13,18 @@ import {
   SHEET_OPEN_MS,
   type SheetRect,
   sheetTiming,
-  TEXT_EASING,
   TEXT_RISE_DELAY_MS,
-  TEXT_RISE_MS,
-  TEXT_RISE_STAGGER_MS,
 } from '../engine/SheetMotion';
 import { BookDetail } from './BookDetail';
 
+/** O que a folha expõe para quem a controla de fora. */
+export interface BookSheetHandle {
+  /** Fecha com a animação de volta para a capa, como o botão "Fechar". */
+  readonly close: () => void;
+}
+
 interface BookSheetProps {
+  readonly ref?: Ref<BookSheetHandle>;
   readonly bookIndex: number | null;
   readonly reducedMotion: boolean;
   readonly getOriginRect: () => DOMRect | null;
@@ -32,7 +36,13 @@ function resolveOrigin(rect: DOMRect | null): SheetRect {
   return rect ?? { top: window.innerHeight / 2, left: window.innerWidth / 2, width: 0, height: 0 };
 }
 
-export function BookSheet({ bookIndex, reducedMotion, getOriginRect, onClosed }: BookSheetProps) {
+export function BookSheet({
+  ref,
+  bookIndex,
+  reducedMotion,
+  getOriginRect,
+  onClosed,
+}: BookSheetProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inkRef = useRef<SVGGElement>(null);
   const closingRef = useRef(false);
@@ -50,30 +60,19 @@ export function BookSheet({ bookIndex, reducedMotion, getOriginRect, onClosed }:
     }
 
     dialog.style.transformOrigin = rectCenter(origin);
-    dialog.animate(
+    const sheetAnimation = dialog.animate(
       [coverFrame(origin, window.innerWidth, window.innerHeight), FULL_SHEET],
       sheetTiming(SHEET_OPEN_MS, SHEET_EASING, reducedMotion),
     );
 
-    dialog.querySelectorAll<HTMLElement>('[data-sheet-line] > *').forEach((line, index) => {
-      line.animate(
-        [{ transform: 'translateY(110%)' }, { transform: 'translateY(0)' }],
-        sheetTiming(
-          TEXT_RISE_MS,
-          TEXT_EASING,
-          reducedMotion,
-          TEXT_RISE_DELAY_MS + index * TEXT_RISE_STAGGER_MS,
-        ),
-      );
+    const stopReveal = playDetailReveal(dialog, ink, {
+      reducedMotion,
+      delayMs: TEXT_RISE_DELAY_MS,
     });
 
-    const stopInk = playInkReveal(Array.from(ink.querySelectorAll('circle')), reducedMotion);
-
     return () => {
-      stopInk();
-      for (const animation of dialog.getAnimations({ subtree: true })) {
-        animation.cancel();
-      }
+      stopReveal();
+      sheetAnimation.cancel();
     };
   }, [bookIndex, getOriginRect, reducedMotion]);
 
@@ -94,8 +93,13 @@ export function BookSheet({ bookIndex, reducedMotion, getOriginRect, onClosed }:
     };
   }, [getOriginRect, reducedMotion]);
 
+  useImperativeHandle(ref, () => ({ close: requestClose }), [requestClose]);
+
   const handleClose = () => {
     closingRef.current = false;
+    for (const animation of dialogRef.current?.getAnimations() ?? []) {
+      animation.cancel();
+    }
     onClosed();
   };
 

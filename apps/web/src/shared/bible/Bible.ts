@@ -1,3 +1,5 @@
+import { type BookSlug } from './BibleBooks';
+
 export const TESTAMENTS = ['old', 'new'] as const;
 export type Testament = (typeof TESTAMENTS)[number];
 
@@ -20,7 +22,7 @@ export const TOTAL_BOOKS = 66;
 export const LAST_OLD_TESTAMENT_ORDER = 39;
 
 export interface BibleBook {
-  readonly slug: string;
+  readonly slug: BookSlug;
   readonly order: CanonicalOrder;
   readonly name: string;
   readonly abbreviation: string;

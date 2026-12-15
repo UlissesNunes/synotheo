@@ -1,4 +1,4 @@
-import { type BibleBook, type BookDivision } from './Bible';
+import { type BibleBook, type BookDivision, TOTAL_BOOKS } from './Bible';
 import { BIBLE_BOOKS, type BookSlug } from './BibleBooks';
 
 const BOOKS_BY_SLUG: ReadonlyMap<string, BibleBook> = new Map(
@@ -6,6 +6,11 @@ const BOOKS_BY_SLUG: ReadonlyMap<string, BibleBook> = new Map(
 );
 
 const VALID_SLUGS: ReadonlySet<string> = new Set(BOOKS_BY_SLUG.keys());
+
+export interface BookNeighbors {
+  readonly previous: BibleBook;
+  readonly next: BibleBook;
+}
 
 export function isBookSlug(value: string): value is BookSlug {
   return VALID_SLUGS.has(value);
@@ -35,4 +40,13 @@ export function getFirstBookIndex(division: BookDivision): number {
     throw new Error(`Divisão sem livros: ${division}`);
   }
   return index;
+}
+
+/** Livro anterior e próximo, dando a volta como a estante: antes de Gênesis vem Apocalipse. */
+export function getNeighbors(book: BibleBook): BookNeighbors {
+  const index = book.order - 1;
+  return {
+    previous: getBookAt((index - 1 + TOTAL_BOOKS) % TOTAL_BOOKS),
+    next: getBookAt((index + 1) % TOTAL_BOOKS),
+  };
 }

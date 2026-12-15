@@ -133,11 +133,21 @@ export class ShelfEngine {
     this.frameId = requestAnimationFrame(this.tick);
   }
 
+  /**
+   * Para o loop e devolve o DOM ao estado em que o encontrou. Um motor novo pode nascer
+   * sobre os mesmos elementos, e ele parte do princípio de que todos estão visíveis.
+   */
   destroy(): void {
     if (this.frameId !== undefined) {
       cancelAnimationFrame(this.frameId);
     }
     window.clearTimeout(this.wheelTimer);
+
+    for (const tape of this.tapes) {
+      tape.elements.root.style.removeProperty('visibility');
+    }
+    this.playRing?.style.removeProperty('transform');
+
     this.tapes = [];
     this.playRing = null;
   }

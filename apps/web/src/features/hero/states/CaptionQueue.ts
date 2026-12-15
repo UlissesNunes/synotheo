@@ -22,7 +22,8 @@ export interface CaptionState {
 
 export type CaptionAction =
   | { readonly type: 'show'; readonly bookIndex: number; readonly direction: Direction }
-  | { readonly type: 'remove'; readonly id: number };
+  | { readonly type: 'remove'; readonly id: number }
+  | { readonly type: 'reset'; readonly bookIndex: number };
 
 export function createCaptionState(bookIndex: number): CaptionState {
   return {
@@ -55,6 +56,19 @@ export function captionReducer(state: CaptionState, action: CaptionAction): Capt
     }
     case 'remove':
       return { ...state, entries: state.entries.filter((entry) => entry.id !== action.id) };
+    case 'reset':
+      return {
+        activeIndex: action.bookIndex,
+        nextId: state.nextId + 1,
+        entries: [
+          {
+            id: state.nextId,
+            bookIndex: action.bookIndex,
+            enterDirection: null,
+            exitDirection: null,
+          },
+        ],
+      };
     default:
       return assertNever(action);
   }

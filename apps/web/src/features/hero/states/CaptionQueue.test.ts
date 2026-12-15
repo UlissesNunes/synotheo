@@ -59,4 +59,18 @@ describe('captionReducer', () => {
     expect(state.entries).toHaveLength(MAX_CAPTION_ENTRIES);
     expect(state.entries.at(-1)?.bookIndex).toBe(30);
   });
+
+  it('reinicia parada no livro pedido, sem reaproveitar ids', () => {
+    let state = captionReducer(createCaptionState(0), {
+      type: 'show',
+      bookIndex: 1,
+      direction: 1,
+    });
+    state = captionReducer(state, { type: 'reset', bookIndex: 2 });
+
+    expect(state.activeIndex).toBe(2);
+    expect(state.entries).toEqual([
+      { id: 2, bookIndex: 2, enterDirection: null, exitDirection: null },
+    ]);
+  });
 });

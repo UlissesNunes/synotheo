@@ -13,18 +13,22 @@ import { BookPoster } from './BookPoster';
 interface BookDetailProps {
   readonly book: BibleBook;
   readonly inkRef: RefObject<SVGGElement | null>;
+  /** h1 na página própria do livro; h2 dentro da folha, que fica sobre a estante. */
+  readonly headingLevel?: 'h1' | 'h2';
 }
 
 /** Cada linha mora numa máscara própria, para subir sozinha na animação de entrada. */
 function DetailLine({ children }: { readonly children: ReactNode }) {
   return (
-    <div className="overflow-hidden" data-sheet-line="">
+    <div className="overflow-hidden" data-reveal-line="">
       <div>{children}</div>
     </div>
   );
 }
 
-export function BookDetail({ book, inkRef }: BookDetailProps) {
+export function BookDetail({ book, inkRef, headingLevel = 'h2' }: BookDetailProps) {
+  const Heading = headingLevel;
+
   return (
     <div className="grid h-full grid-cols-2 items-center gap-[4vw] max-md:h-auto max-md:grid-cols-1 max-md:gap-6">
       <div className="flex max-w-130 flex-col gap-4.5">
@@ -34,12 +38,12 @@ export function BookDetail({ book, inkRef }: BookDetailProps) {
           </p>
         </DetailLine>
         <DetailLine>
-          <h2
+          <Heading
             id="book-detail-title"
             className="font-serif text-[clamp(44px,5.4vw,84px)] leading-none tracking-tight max-md:text-[42px]"
           >
             {book.name}
-          </h2>
+          </Heading>
         </DetailLine>
         <DetailLine>
           <p className="label text-muted">
