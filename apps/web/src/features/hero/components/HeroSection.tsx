@@ -7,8 +7,9 @@ import { useCallback, useRef, useState } from 'react';
 import { formatChapters, getBookAt, getFirstBookIndex } from '@/shared/bible';
 import { usePrefersReducedMotion } from '@/shared/hooks/UsePrefersReducedMotion';
 
+import { toRequestedBookIndex } from '../data/RequestedBook';
 import { useCaptionQueue } from '../hooks/UseCaptionQueue';
-import { useRequestedBookIndex } from '../hooks/UseRequestedBook';
+import { useClearBookParam } from '../hooks/UseClearBookParam';
 import { useSheetHistory } from '../hooks/UseSheetHistory';
 import { useShelfEngine } from '../hooks/UseShelfEngine';
 import { BookSheet, type BookSheetHandle } from './BookSheet';
@@ -21,10 +22,17 @@ import { ShelfCaption } from './ShelfCaption';
 /** Sem ?livro= no endereço, a estante abre em Gênesis. */
 const DEFAULT_INDEX = 0;
 
-export function HeroSection() {
+interface HeroSectionProps {
+  /** Valor bruto de ?livro=, lido pelo servidor na page.tsx. */
+  readonly requestedBook?: string | readonly string[] | undefined;
+}
+
+export function HeroSection({ requestedBook }: HeroSectionProps) {
   const reducedMotion = usePrefersReducedMotion();
-  const initialIndex = useRequestedBookIndex() ?? DEFAULT_INDEX;
+  const initialIndex = toRequestedBookIndex(requestedBook) ?? DEFAULT_INDEX;
   const caption = useCaptionQueue(initialIndex);
+
+  useClearBookParam();
 
   const [sheetIndex, setSheetIndex] = useState<number | null>(null);
   const sheetRef = useRef<BookSheetHandle>(null);

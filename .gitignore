@@ -2,3 +2,12 @@ node_modules
 .env
 .env.*
 !.env.example
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# Playwright: resultados e relatórios gerados a cada execução
+test-results
+playwright-report
+blob-report

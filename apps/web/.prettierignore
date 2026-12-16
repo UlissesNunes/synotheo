@@ -1,3 +1,7 @@
 .next
 out
 next-env.d.ts
+# Playwright: gerado a cada execução
+test-results
+playwright-report
+blob-report
