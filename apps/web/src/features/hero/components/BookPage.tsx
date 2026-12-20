@@ -36,11 +36,11 @@ export function BookPage({ slug }: BookPageProps) {
   return (
     <main
       ref={containerRef}
-      className="relative flex h-svh flex-col bg-sheet pt-27.5 pr-[6vw] pb-24 pl-[7vw] text-ink max-md:h-auto max-md:min-h-svh max-md:px-5.5 max-md:pt-21 max-md:pb-10"
+      className="relative flex min-h-svh flex-col bg-sheet pt-27.5 pr-[6vw] pb-10 pl-[7vw] text-ink max-md:px-5.5 max-md:pt-21"
     >
       <Link
         href={`/?livro=${slug}`}
-        className="label label-box absolute top-7.75 left-8 z-10 max-md:top-5.25 max-md:left-4"
+        className="label label-box absolute top-7.75 left-8 z-10 before:absolute before:-inset-3 max-md:top-5.25 max-md:left-4"
       >
         ← Estante
       </Link>
@@ -49,13 +49,13 @@ export function BookPage({ slug }: BookPageProps) {
         <Logo />
       </div>
 
-      <div className="min-h-0 flex-1">
+      <div className="flex-1">
         <BookDetail book={book} inkRef={inkRef} headingLevel="h1" />
       </div>
 
       <nav
         aria-label="Livros vizinhos"
-        className="absolute inset-x-8 bottom-6.5 flex items-center justify-between max-md:static max-md:mt-6 max-md:border-t max-md:border-ink/15 max-md:pt-2"
+        className="mt-12 flex items-center justify-between border-t border-ink/15 pt-2"
       >
         <Link href={`/livros/${previous.slug}`} className="label inline-flex min-h-11 items-center">
           ← {previous.name}

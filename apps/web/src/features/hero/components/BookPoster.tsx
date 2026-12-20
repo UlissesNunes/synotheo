@@ -29,7 +29,7 @@ export function BookPoster({ book, inkRef }: BookPosterProps) {
   return (
     <svg
       viewBox={`0 0 ${POSTER_WIDTH} ${POSTER_HEIGHT}`}
-      className="aspect-474/900 h-[min(100%,78vh)] justify-self-center max-md:order-first max-md:h-[46svh]"
+      className="aspect-474/900 h-[78vh] justify-self-center max-md:order-first max-md:h-[46svh] md:sticky md:top-6"
       aria-hidden="true"
     >
       <defs>
@@ -43,7 +43,8 @@ export function BookPoster({ book, inkRef }: BookPosterProps) {
           />
         </filter>
         <mask id="ink-mask" maskUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1300">
-          <g ref={inkRef} filter="url(#ink-filter)">
+          {/* Regra 1: o ruído da tinta é caro; no celular a revelação usa círculos limpos. */}
+          <g ref={inkRef} className="[filter:url(#ink-filter)] max-md:[filter:none]">
             {INK_BLOBS.map((blob) => (
               <circle key={`${blob.cx}-${blob.cy}`} cx={blob.cx} cy={blob.cy} r="0" fill="#fff" />
             ))}

@@ -107,7 +107,7 @@ export function BookSheet({
     <dialog
       ref={dialogRef}
       aria-labelledby="book-detail-title"
-      className="fixed inset-0 m-0 size-full max-h-none max-w-none overflow-hidden border-0 bg-sheet pt-27.5 pr-[6vw] pb-14 pl-[7vw] text-ink backdrop:bg-transparent max-md:overflow-y-auto max-md:px-5.5 max-md:pt-21 max-md:pb-10"
+      className="fixed inset-0 m-0 size-full max-h-none max-w-none overflow-y-auto overscroll-contain border-0 bg-sheet p-0 text-ink backdrop:bg-transparent"
       onCancel={(event) => {
         event.preventDefault();
         requestClose();
@@ -116,19 +116,23 @@ export function BookSheet({
     >
       {book && (
         <>
-          <button
-            type="button"
-            className="label label-box absolute top-7.75 left-8 z-10 max-md:top-5.25 max-md:left-4"
-            onClick={requestClose}
-          >
-            Fechar
-          </button>
+          {/* Fixo no topo: ao rolar o estudo, "Fechar" continua ao alcance do polegar. */}
+          <header className="sticky top-0 z-20 flex h-21 items-center justify-center bg-sheet max-md:h-16">
+            <button
+              type="button"
+              className="label label-box absolute left-8 before:absolute before:-inset-3 max-md:left-4"
+              onClick={requestClose}
+            >
+              Fechar
+            </button>
+            <div className="pointer-events-none">
+              <Logo />
+            </div>
+          </header>
 
-          <div className="pointer-events-none absolute inset-x-0 top-0 flex h-21 items-center justify-center max-md:h-16">
-            <Logo />
+          <div className="pt-6.5 pr-[6vw] pb-14 pl-[7vw] max-md:px-5.5 max-md:pt-5 max-md:pb-10">
+            <BookDetail book={book} inkRef={inkRef} />
           </div>
-
-          <BookDetail book={book} inkRef={inkRef} />
         </>
       )}
     </dialog>

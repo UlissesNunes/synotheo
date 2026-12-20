@@ -9,6 +9,7 @@ import {
 } from '@/shared/bible';
 
 import { BookPoster } from './BookPoster';
+import { BookStudyPanel } from './BookStudyPanel';
 
 interface BookDetailProps {
   readonly book: BibleBook;
@@ -30,8 +31,8 @@ export function BookDetail({ book, inkRef, headingLevel = 'h2' }: BookDetailProp
   const Heading = headingLevel;
 
   return (
-    <div className="grid h-full grid-cols-2 items-center gap-[4vw] max-md:h-auto max-md:grid-cols-1 max-md:gap-6">
-      <div className="flex max-w-130 flex-col gap-4.5">
+    <div className="grid items-start gap-[4vw] max-md:gap-6 md:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="flex max-w-180 min-w-0 flex-col gap-4.5">
         <DetailLine>
           <p className="label font-medium text-cobalt">
             {book.transliteration} / <bdi className="normal-case">{book.originalName}</bdi>
@@ -61,6 +62,8 @@ export function BookDetail({ book, inkRef, headingLevel = 'h2' }: BookDetailProp
             Autoria segundo a tradição: {book.traditionalAuthor}.
           </p>
         </DetailLine>
+
+        <BookStudyPanel book={book} />
       </div>
 
       <BookPoster book={book} inkRef={inkRef} />

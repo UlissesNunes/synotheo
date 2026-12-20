@@ -20,4 +20,20 @@ export {
   getNeighbors,
   isBookSlug,
 } from './BibleQueries';
-export { DIVISION_LABELS, type DivisionInfo, DIVISIONS, TESTAMENT_LABELS } from './Divisions';
+export {
+  DIVISION_LABELS,
+  type DivisionInfo,
+  DIVISIONS,
+  TESTAMENT_LABELS,
+} from './Divisions';
+export {
+  type BookStudy,
+  type Certainty,
+  CERTAINTY_LABELS,
+  STUDY_CATEGORIES,
+  STUDY_CATEGORY_LABELS,
+  type StudyCategory,
+  type StudyFact,
+  type StudySection,
+} from './study/BookStudy';
+export { getApprovedStudy } from './study/Studies';
