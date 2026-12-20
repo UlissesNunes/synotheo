@@ -94,12 +94,47 @@
 }
 
 @media (width < 48rem) {
+  /*
+   * No celular as 8 abas não cabem na largura: viram uma faixa que desliza.
+   * O respiro vertical (7px) deixa a área de toque com 44px sem engordar o desenho.
+   */
   .hero-tabs {
-    top: calc(50% - var(--shelf-h) / 2 - 70px);
+    top: calc(50% - var(--shelf-h) / 2 - 77px);
+    right: 0;
+    left: 0;
+    padding: 7px 0 7px 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    transform: none;
+    mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 28px), transparent);
+  }
+
+  .hero-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Respiro no fim da faixa: a última aba não gruda na borda. */
+  .hero-tabs::after {
+    content: '';
+    flex: 0 0 16px;
   }
 
   .hero-tab {
-    padding-inline: 6px;
+    height: 30px;
+    padding-inline: 12px;
+  }
+
+  /* Área de toque invisível: 30px visíveis + 7px acima e abaixo = 44px. */
+  .hero-tab::before {
+    content: '';
+    position: absolute;
+    inset: -7px 0;
+  }
+
+  .hero-tabs-indicator {
+    top: 7px;
+    height: 30px;
   }
 
   .hero-arrow[data-side='prev'] {

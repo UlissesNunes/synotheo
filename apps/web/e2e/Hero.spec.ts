@@ -12,7 +12,7 @@ async function openShelf(page: Page, path = '/'): Promise<void> {
 
 async function expectShelfReady(page: Page): Promise<void> {
   const shelf = page.getByRole('region', { name: 'Estante dos livros da Bíblia' });
-  await expect(shelf.locator('[data-ready="true"]')).toBeAttached();
+  await expect(shelf.locator('[data-ready="true"]')).toBeAttached({ timeout: 15_000 });
 }
 
 test.describe('Estante', () => {

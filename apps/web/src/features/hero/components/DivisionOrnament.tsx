@@ -23,9 +23,13 @@ export function DivisionOrnament({ division, className }: DivisionOrnamentProps)
   );
 }
 
+/**
+ * Provisório (Fase 10.1): divisões novas agrupadas com o desenho mais próximo
+ * até o preview dos ornamentos próprios (Fase 10.3).
+ */
 export function OrnamentShape({ division }: { readonly division: BookDivision }) {
   switch (division) {
-    case 'law':
+    case 'pentateuch':
       // Duas tábuas da lei
       return (
         <>
@@ -35,6 +39,7 @@ export function OrnamentShape({ division }: { readonly division: BookDivision })
         </>
       );
     case 'history':
+    case 'acts':
       // Muralha com portão
       return (
         <>
@@ -50,7 +55,9 @@ export function OrnamentShape({ division }: { readonly division: BookDivision })
           <path d="M30 80h40M40 34v46M50 26v54M60 34v46" />
         </>
       );
-    case 'prophets':
+    case 'majorProphets':
+    case 'minorProphets':
+    case 'revelation':
       // Sol irradiando: a palavra que ilumina
       return (
         <>
@@ -66,7 +73,8 @@ export function OrnamentShape({ division }: { readonly division: BookDivision })
           <path d="M50 14v72M32 36h36" />
         </>
       );
-    case 'letters':
+    case 'paulineEpistles':
+    case 'generalEpistles':
       // Carta selada
       return (
         <>

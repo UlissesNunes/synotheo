@@ -1,15 +1,34 @@
 import { useLayoutEffect, useRef } from 'react';
 
-import { BOOK_DIVISIONS, type BookDivision, DIVISION_LABELS } from '@/shared/bible';
+import { type BookDivision } from '@/shared/bible';
+
+import { getTabForDivision, SHELF_TABS } from '../data/ShelfTabs';
 
 interface DivisionTabsProps {
   readonly activeDivision: BookDivision;
   readonly onSelect: (division: BookDivision) => void;
 }
 
+/**
+ * No celular a faixa de abas rola para o lado: centraliza a aba ativa.
+ * No computador tudo cabe, e a função não faz nada.
+ */
+function revealTab(nav: HTMLElement, tab: HTMLElement, animate: boolean): void {
+  if (nav.scrollWidth <= nav.clientWidth) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  nav.scrollTo({
+    left: tab.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2,
+    behavior: animate && !reduceMotion ? 'smooth' : 'auto',
+  });
+}
+
 export function DivisionTabs({ activeDivision, onSelect }: DivisionTabsProps) {
   const navRef = useRef<HTMLElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
+
+  // Dentro de "Profetas", ir de Isaías a Oseias não troca de aba: o indicador fica parado.
+  const activeTabId = getTabForDivision(activeDivision).id;
 
   useLayoutEffect(() => {
     const nav = navRef.current;
@@ -17,10 +36,12 @@ export function DivisionTabs({ activeDivision, onSelect }: DivisionTabsProps) {
     if (!nav || !indicator) return;
 
     const placeIndicator = () => {
-      const tab = nav.querySelector<HTMLElement>(`[data-division="${activeDivision}"]`);
+      const tab = nav.querySelector<HTMLElement>(`[data-tab="${activeTabId}"]`);
       if (!tab) return;
       indicator.style.width = `${tab.offsetWidth}px`;
       indicator.style.transform = `translateX(${tab.offsetLeft}px)`;
+      // Na abertura da página o pulo é instantâneo; depois disso, desliza.
+      revealTab(nav, tab, indicator.dataset.ready === 'true');
     };
 
     placeIndicator();
@@ -34,23 +55,23 @@ export function DivisionTabs({ activeDivision, onSelect }: DivisionTabsProps) {
       cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [activeDivision]);
+  }, [activeTabId]);
 
   return (
     <nav ref={navRef} aria-label="Divisões da Bíblia" className="hero-tabs">
       <span ref={indicatorRef} className="hero-tabs-indicator" aria-hidden="true" />
-      {BOOK_DIVISIONS.map((division) => (
+      {SHELF_TABS.map((tab) => (
         <button
-          key={division}
+          key={tab.id}
           type="button"
-          data-division={division}
-          aria-pressed={division === activeDivision}
+          data-tab={tab.id}
+          aria-pressed={tab.id === activeTabId}
           className="hero-tab label"
           onClick={() => {
-            onSelect(division);
+            onSelect(tab.divisions[0]);
           }}
         >
-          {DIVISION_LABELS[division]}
+          {tab.label}
         </button>
       ))}
     </nav>

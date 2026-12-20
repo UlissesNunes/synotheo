@@ -1,4 +1,4 @@
-import { BOOK_DIVISIONS } from '@/shared/bible';
+import { type BookDivision } from '@/shared/bible';
 
 import { DIVISION_ART } from '../data/DivisionArt';
 
@@ -6,9 +6,21 @@ interface MissingVolumeProps {
   readonly className?: string;
 }
 
-/** As seis divisões, com um espaço vazio no meio: três de cada lado. */
-const LEFT_DIVISIONS = BOOK_DIVISIONS.slice(0, 3);
-const RIGHT_DIVISIONS = BOOK_DIVISIONS.slice(3);
+/**
+ * Seis lombadas fixas, três de cada lado do espaço vazio.
+ * Fixas de propósito: o desenho não muda de largura se as divisões da Bíblia mudarem
+ * (com uma lombada por divisão, as 10 divisões vazavam da tela no iPhone).
+ */
+const LEFT_DIVISIONS = [
+  'pentateuch',
+  'history',
+  'poetry',
+] as const satisfies readonly BookDivision[];
+const RIGHT_DIVISIONS = [
+  'majorProphets',
+  'gospels',
+  'paulineEpistles',
+] as const satisfies readonly BookDivision[];
 
 function Spine({ color }: { readonly color: string }) {
   return (
@@ -22,7 +34,7 @@ function Spine({ color }: { readonly color: string }) {
 /** Uma estante em miniatura com um volume faltando, para a página 404. */
 export function MissingVolume({ className }: MissingVolumeProps) {
   return (
-    <div aria-hidden="true" className={`flex items-end gap-2 ${className ?? ''}`}>
+    <div aria-hidden="true" className={`flex max-w-full items-end gap-2 ${className ?? ''}`}>
       {LEFT_DIVISIONS.map((division) => (
         <Spine key={division} color={DIVISION_ART[division].background} />
       ))}

@@ -3,13 +3,21 @@ import { type BookSlug } from './BibleBooks';
 export const TESTAMENTS = ['old', 'new'] as const;
 export type Testament = (typeof TESTAMENTS)[number];
 
+/**
+ * As 10 divisões, na ordem canônica: 5 do Antigo e 5 do Novo Testamento.
+ * A ordem importa: é a ordem das abas da estante.
+ */
 export const BOOK_DIVISIONS = [
-  'law',
+  'pentateuch',
   'history',
   'poetry',
-  'prophets',
+  'majorProphets',
+  'minorProphets',
   'gospels',
-  'letters',
+  'acts',
+  'paulineEpistles',
+  'generalEpistles',
+  'revelation',
 ] as const;
 export type BookDivision = (typeof BOOK_DIVISIONS)[number];
 

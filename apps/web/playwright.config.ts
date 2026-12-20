@@ -17,9 +17,14 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
 
+  /**
+   * Regra 1 (mobile first): todo teste roda nos celulares que importam.
+   * O nome diz o aparelho e a largura em px, para o relatório já apontar onde quebrou.
+   */
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'celular', use: { ...devices['Pixel 7'] } },
+    { name: 'android-360', use: { ...devices['Galaxy S8'] } },
+    { name: 'iphone-375', use: { ...devices['iPhone SE'] } },
   ],
 
   webServer: {

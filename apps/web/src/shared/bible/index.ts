@@ -20,4 +20,4 @@ export {
   getNeighbors,
   isBookSlug,
 } from './BibleQueries';
-export { DIVISION_LABELS, TESTAMENT_LABELS } from './Divisions';
+export { DIVISION_LABELS, type DivisionInfo, DIVISIONS, TESTAMENT_LABELS } from './Divisions';

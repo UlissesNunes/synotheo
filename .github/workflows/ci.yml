@@ -49,7 +49,7 @@ jobs:
 
       # Os dois projetos (desktop e Pixel 7) rodam no Chromium; não precisa baixar os outros.
       - name: Instalar o Chromium do Playwright
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium webkit
         working-directory: apps/web
 
       # O próprio Playwright faz o build e sobe o servidor na porta 3100 (webServer no config).

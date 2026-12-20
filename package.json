@@ -9,6 +9,7 @@
     "dev:api": "npm run start:dev --workspace=apps/api",
     "check": "npm run check --workspace=apps/web",
     "fix": "npm run lint --workspace=apps/web -- --fix && npm run format --workspace=apps/web",
-    "e2e": "npm run test:e2e --workspace=apps/web"
+    "e2e": "npm run test:e2e --workspace=apps/web",
+    "perf": "npm run test:perf --workspace=apps/web"
   }
 }
