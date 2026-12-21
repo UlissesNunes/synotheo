@@ -20,6 +20,10 @@ describe('estudos dos livros', () => {
     }
   });
 
+  it('o Antigo Testamento inteiro tem estudo', () => {
+    expect(getAllStudies()).toHaveLength(39);
+  });
+
   it('devolve só estudos autorizados', () => {
     expect(getApprovedStudy('genesis')?.slug).toBe('genesis');
     expect(getApprovedStudy('mateus')).toBeNull();
