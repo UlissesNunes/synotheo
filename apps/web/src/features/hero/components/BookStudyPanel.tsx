@@ -46,7 +46,10 @@ function StudyItem({ title, section }: { readonly title: string; readonly sectio
   return (
     <details className="group border-b border-ink/15">
       <summary className="flex min-h-14 cursor-pointer list-none items-start gap-3 py-4 [&::-webkit-details-marker]:hidden">
-        <span aria-hidden="true" className="mt-px text-sm transition-transform group-open:rotate-90">
+        <span
+          aria-hidden="true"
+          className="mt-px text-sm transition-transform group-open:rotate-90"
+        >
           ›
         </span>
         <span className="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:items-baseline md:gap-4">

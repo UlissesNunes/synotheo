@@ -101,17 +101,49 @@ export const GENESIS_STUDY = {
     places: {
       summary: 'Éden, Ur, Harã, Canaã e Egito',
       facts: [
-        { label: 'Éden', text: 'O jardim da criação, junto aos rios Tigre e Eufrates.', references: ['Gn 2.8–14'] },
+        {
+          label: 'Éden',
+          text: 'O jardim da criação, junto aos rios Tigre e Eufrates.',
+          references: ['Gn 2.8–14'],
+        },
         { label: 'Ararate', text: 'Os montes onde a arca repousou.', references: ['Gn 8.4'] },
-        { label: 'Babel / Sinear', text: 'A torre e a confusão das línguas.', references: ['Gn 11.2–9'] },
-        { label: 'Ur dos caldeus', text: 'A cidade de onde saiu a família de Abraão.', references: ['Gn 11.31'] },
-        { label: 'Harã', text: 'Onde Abraão recebeu a ordem de partir.', references: ['Gn 11.31', 'Gn 12.4'] },
-        { label: 'Siquém e Betel', text: 'Os primeiros altares de Abraão em Canaã; em Betel, o sonho de Jacó.', references: ['Gn 12.6–8', 'Gn 28.19'] },
-        { label: 'Hebrom / Manre', text: 'Onde Abraão habitou e foi sepultado.', references: ['Gn 13.18', 'Gn 23.19'] },
+        {
+          label: 'Babel / Sinear',
+          text: 'A torre e a confusão das línguas.',
+          references: ['Gn 11.2–9'],
+        },
+        {
+          label: 'Ur dos caldeus',
+          text: 'A cidade de onde saiu a família de Abraão.',
+          references: ['Gn 11.31'],
+        },
+        {
+          label: 'Harã',
+          text: 'Onde Abraão recebeu a ordem de partir.',
+          references: ['Gn 11.31', 'Gn 12.4'],
+        },
+        {
+          label: 'Siquém e Betel',
+          text: 'Os primeiros altares de Abraão em Canaã; em Betel, o sonho de Jacó.',
+          references: ['Gn 12.6–8', 'Gn 28.19'],
+        },
+        {
+          label: 'Hebrom / Manre',
+          text: 'Onde Abraão habitou e foi sepultado.',
+          references: ['Gn 13.18', 'Gn 23.19'],
+        },
         { label: 'Sodoma', text: 'A cidade destruída pelo juízo de Deus.', references: ['Gn 19'] },
-        { label: 'Berseba', text: 'O poço da aliança de Abraão com Abimeleque.', references: ['Gn 21.31'] },
+        {
+          label: 'Berseba',
+          text: 'O poço da aliança de Abraão com Abimeleque.',
+          references: ['Gn 21.31'],
+        },
         { label: 'Moriá', text: 'O monte onde Abraão ofereceu Isaque.', references: ['Gn 22.2'] },
-        { label: 'Egito e Gósen', text: 'O destino de José e de toda a família de Jacó.', references: ['Gn 12.10', 'Gn 47.27'] },
+        {
+          label: 'Egito e Gósen',
+          text: 'O destino de José e de toda a família de Jacó.',
+          references: ['Gn 12.10', 'Gn 47.27'],
+        },
       ],
     },
     structure: {
@@ -143,7 +175,11 @@ export const GENESIS_STUDY = {
     themes: {
       summary: 'O Deus Criador, a queda, a promessa e a aliança',
       facts: [
-        { label: 'Criação', text: 'Um Deus soberano cria todas as coisas.', references: ['Gn 1–2'] },
+        {
+          label: 'Criação',
+          text: 'Um Deus soberano cria todas as coisas.',
+          references: ['Gn 1–2'],
+        },
         { label: 'Queda', text: 'A desobediência e a entrada do pecado.', references: ['Gn 3'] },
         {
           label: 'Protoevangelho',
@@ -155,7 +191,11 @@ export const GENESIS_STUDY = {
           text: 'Terra, descendência e bênção a todas as nações.',
           references: ['Gn 12.1–3', 'Gl 3.8'],
         },
-        { label: 'Justificação pela fé', text: 'Abraão creu, e isso lhe foi imputado como justiça.', references: ['Gn 15.6', 'Rm 4.3'] },
+        {
+          label: 'Justificação pela fé',
+          text: 'Abraão creu, e isso lhe foi imputado como justiça.',
+          references: ['Gn 15.6', 'Rm 4.3'],
+        },
         { label: 'Providência', text: 'Deus transforma o mal em bem.', references: ['Gn 50.20'] },
         {
           label: 'Cristo no livro',
