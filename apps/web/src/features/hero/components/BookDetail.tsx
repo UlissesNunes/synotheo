@@ -7,7 +7,9 @@ import {
   formatChapters,
   TESTAMENT_LABELS,
 } from '@/shared/bible';
+import { type CssVariables } from '@/shared/types/CssVariables';
 
+import { DIVISION_DETAIL } from '../data/DivisionArt';
 import { BookPoster } from './BookPoster';
 import { BookStudyPanel } from './BookStudyPanel';
 
@@ -29,9 +31,19 @@ function DetailLine({ children }: { readonly children: ReactNode }) {
 
 export function BookDetail({ book, inkRef, headingLevel = 'h2' }: BookDetailProps) {
   const Heading = headingLevel;
+  const tone = DIVISION_DETAIL[book.division];
+  /** As cores da capa, como auxiliares: tudo dentro deste bloco enxerga as três. */
+  const toneStyle: CssVariables = {
+    '--detail-text': tone.text,
+    '--detail-wash': tone.wash,
+    '--detail-line': tone.line,
+  };
 
   return (
-    <div className="grid items-start gap-[4vw] max-md:gap-6 md:grid-cols-[minmax(0,1fr)_auto]">
+    <div
+      className="grid items-start gap-[4vw] max-md:gap-6 md:grid-cols-[minmax(0,1fr)_auto]"
+      style={toneStyle}
+    >
       <div className="flex max-w-180 min-w-0 flex-col gap-4.5">
         <DetailLine>
           <p className="label font-medium text-cobalt">

@@ -45,3 +45,42 @@ export const DIVISION_ART = {
   generalEpistles: LETTERS,
   revelation: { background: INK.deepGraphite, ink: INK.cream, accent: INK.gold },
 } as const satisfies Record<BookDivision, DivisionArt>;
+
+/**
+ * As cores da capa, traduzidas para o papel do site. Auxiliares: a cor principal do
+ * detalhe continua sendo a da SynoTheo (preto e cobalto, e as referências em cobalto).
+ */
+export interface DetailTone {
+  /** Texto e borda dos selos e a linha do "Estudo do livro": legível no papel (≥ 4,5). */
+  readonly text: string;
+  /** Fundo dos selos: o fundo da capa, diluído no papel. */
+  readonly wash: string;
+  /** Filete dos versículos e marcador da categoria aberta: o destaque da capa. */
+  readonly line: string;
+}
+
+/** Mistura a tinta com transparência: sobre o papel, vira um tom bem claro da mesma cor. */
+function diluted(ink: string, percent: number): string {
+  return `color-mix(in srgb, ${ink} ${String(percent)}%, transparent)`;
+}
+
+/** O dourado não serve para texto no papel (contraste 1,6): só entra como fundo ou filete. */
+const PROPHETS_DETAIL = {
+  text: INK.graphite,
+  wash: diluted(INK.graphite, 9),
+  line: INK.graphite,
+} as const;
+const LETTERS_DETAIL = { text: INK.cobalt, wash: INK.paper, line: INK.black } as const;
+
+export const DIVISION_DETAIL = {
+  pentateuch: { text: INK.vermilion, wash: INK.paper, line: INK.vermilion },
+  history: { text: INK.cobalt, wash: diluted(INK.cobalt, 9), line: INK.gold },
+  poetry: { text: INK.vermilion, wash: diluted(INK.vermilion, 10), line: INK.black },
+  majorProphets: PROPHETS_DETAIL,
+  minorProphets: PROPHETS_DETAIL,
+  gospels: { text: INK.cobalt, wash: diluted(INK.cobalt, 7), line: INK.vermilion },
+  acts: { text: INK.cobalt, wash: diluted(INK.gold, 45), line: INK.cobalt },
+  paulineEpistles: LETTERS_DETAIL,
+  generalEpistles: LETTERS_DETAIL,
+  revelation: { text: INK.deepGraphite, wash: diluted(INK.deepGraphite, 9), line: INK.gold },
+} as const satisfies Record<BookDivision, DetailTone>;

@@ -14,6 +14,17 @@ interface BookStudyPanelProps {
   readonly book: BibleBook;
 }
 
+/**
+ * A forma do selo diz o grau de certeza; a cor vem do livro (variáveis --detail-*,
+ * declaradas no BookDetail). Assim o selo se lê mesmo sem distinguir cores.
+ */
+const CERTAINTY_STYLES = {
+  certain: 'border-(--detail-text) bg-(--detail-wash)',
+  probable: 'border-(--detail-text)',
+  traditional: 'border-transparent bg-(--detail-wash)',
+  debated: 'border-dashed border-(--detail-text)',
+} as const satisfies Record<NonNullable<StudyFact['certainty']>, string>;
+
 function FactValue({ fact }: { readonly fact: StudyFact }) {
   const hasMeta = fact.certainty !== undefined || (fact.references?.length ?? 0) > 0;
 
@@ -23,12 +34,17 @@ function FactValue({ fact }: { readonly fact: StudyFact }) {
       {hasMeta && (
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans">
           {fact.certainty !== undefined && (
-            <span className="border border-ink/25 px-2 py-0.5 text-[11px]">
+            <span
+              className={`border px-2 py-0.5 text-[11px] text-(--detail-text) ${CERTAINTY_STYLES[fact.certainty]}`}
+            >
               {CERTAINTY_LABELS[fact.certainty]}
             </span>
           )}
           {fact.references?.map((reference) => (
-            <span key={reference} className="text-xs text-cobalt">
+            <span
+              key={reference}
+              className="border-l-2 border-(--detail-line) pl-2 text-xs text-cobalt"
+            >
               {reference}
             </span>
           ))}
@@ -52,6 +68,11 @@ function StudyItem({ title, section }: { readonly title: string; readonly sectio
         >
           ›
         </span>
+        {/* Marcador da categoria aberta: ocupa espaço sempre, para o título não pular. */}
+        <span
+          aria-hidden="true"
+          className="mt-0.5 h-3.5 w-0.75 shrink-0 group-open:bg-(--detail-line)"
+        />
         <span className="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:items-baseline md:gap-4">
           <span className="label shrink-0 md:w-52">{title}</span>
           <span className="font-serif text-[15px] leading-snug text-muted">{section.summary}</span>
@@ -82,7 +103,7 @@ export function BookStudyPanel({ book }: BookStudyPanelProps) {
 
   return (
     <section aria-label={`Estudo de ${book.name}`} className="mt-4">
-      <p className="label border-b border-ink pb-3">Estudo do livro</p>
+      <p className="label border-b border-(--detail-text) pb-3">Estudo do livro</p>
       {STUDY_CATEGORIES.map((category) => (
         <StudyItem
           key={category}
