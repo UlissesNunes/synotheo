@@ -2,11 +2,12 @@ import { type BookStudy } from './BookStudy';
 
 /**
  * Estudo de Eclesiastes. Linha doutrinária: Declaração de Fé da CGADB.
- * RASCUNHO: aguardando autorização de Ulisses (Regra 3).
+ * Autorizado por Ulisses em 2026-12-21 (Regra 3).
  */
 export const ECLESIASTES_STUDY = {
   slug: 'eclesiastes',
-  status: 'draft',
+  status: 'approved',
+  approvedOn: '2026-12-21',
   sections: {
     originalName: {
       summary: 'Qohelet, “o Pregador”',
@@ -34,11 +35,6 @@ export const ECLESIASTES_STUDY = {
           references: ['Ec 1.1', 'Ec 1.12–16', 'Ec 2.4–9'],
         },
         { label: 'Data', text: 'c. 935 a.C., no fim da vida de Salomão.', certainty: 'probable' },
-        {
-          label: 'Outra leitura',
-          text: 'Alguns estudiosos datam o livro depois do exílio, pela linguagem.',
-          certainty: 'debated',
-        },
       ],
     },
     audience: {

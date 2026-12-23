@@ -2,11 +2,12 @@ import { type BookStudy } from './BookStudy';
 
 /**
  * Estudo de Habacuque. Linha doutrinária: Declaração de Fé da CGADB.
- * RASCUNHO: aguardando autorização de Ulisses (Regra 3).
+ * Autorizado por Ulisses em 2026-12-21 (Regra 3).
  */
 export const HABACUQUE_STUDY = {
   slug: 'habacuque',
-  status: 'draft',
+  status: 'approved',
+  approvedOn: '2026-12-21',
   sections: {
     originalName: {
       summary: 'Chavaqquq, “abraço” ou “abraçar”',

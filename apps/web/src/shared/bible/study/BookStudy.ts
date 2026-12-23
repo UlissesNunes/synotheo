@@ -36,7 +36,7 @@ export const CERTAINTY_LABELS = {
   certain: 'Segura',
   probable: 'Provável',
   traditional: 'Tradição',
-  debated: 'Em debate',
+  debated: 'Questão interpretativa',
 } as const satisfies Record<Certainty, string>;
 
 /** Um item dentro da categoria: "Autor" → "Moisés…". */

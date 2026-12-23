@@ -2,11 +2,12 @@ import { type BookStudy } from './BookStudy';
 
 /**
  * Estudo de Isaías. Linha doutrinária: Declaração de Fé da CGADB.
- * RASCUNHO: aguardando autorização de Ulisses (Regra 3).
+ * Autorizado por Ulisses em 2026-12-21 (Regra 3).
  */
 export const ISAIAS_STUDY = {
   slug: 'isaias',
-  status: 'draft',
+  status: 'approved',
+  approvedOn: '2026-12-21',
   sections: {
     originalName: {
       summary: 'Yesha’yahu, “o Senhor é salvação”',
@@ -32,11 +33,6 @@ export const ISAIAS_STUDY = {
           label: 'Data',
           text: 'O ministério durou de c. 740 a.C. (morte de Uzias) a c. 680 a.C.',
           references: ['Is 6.1'],
-        },
-        {
-          label: 'Outra leitura',
-          text: 'A crítica moderna divide o livro em dois ou três autores; o SynoTheo segue a autoria única.',
-          certainty: 'debated',
         },
       ],
     },

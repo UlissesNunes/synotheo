@@ -2,11 +2,12 @@ import { type BookStudy } from './BookStudy';
 
 /**
  * Estudo de 1 Crônicas. Linha doutrinária: Declaração de Fé da CGADB.
- * RASCUNHO: aguardando autorização de Ulisses (Regra 3).
+ * Autorizado por Ulisses em 2026-12-21 (Regra 3).
  */
 export const PRIMEIRO_CRONICAS_STUDY = {
   slug: '1-cronicas',
-  status: 'draft',
+  status: 'approved',
+  approvedOn: '2026-12-21',
   sections: {
     originalName: {
       summary: 'Divrei Hayamim, “os acontecimentos dos dias”',

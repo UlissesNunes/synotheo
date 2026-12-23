@@ -20,12 +20,14 @@ describe('estudos dos livros', () => {
     }
   });
 
-  it('o Antigo Testamento inteiro tem estudo', () => {
-    expect(getAllStudies()).toHaveLength(39);
+  it('os 66 livros têm estudo', () => {
+    expect(getAllStudies()).toHaveLength(66);
   });
 
-  it('devolve só estudos autorizados', () => {
-    expect(getApprovedStudy('genesis')?.slug).toBe('genesis');
-    expect(getApprovedStudy('mateus')).toBeNull();
+  it('devolve só estudos autorizados; rascunho nunca chega à tela', () => {
+    for (const study of getAllStudies()) {
+      const expected = study.status === 'approved' ? study : null;
+      expect(getApprovedStudy(study.slug), study.slug).toBe(expected);
+    }
   });
 });

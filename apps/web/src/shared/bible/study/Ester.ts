@@ -2,11 +2,12 @@ import { type BookStudy } from './BookStudy';
 
 /**
  * Estudo de Ester. Linha doutrinária: Declaração de Fé da CGADB.
- * RASCUNHO: aguardando autorização de Ulisses (Regra 3).
+ * Autorizado por Ulisses em 2026-12-21 (Regra 3).
  */
 export const ESTER_STUDY = {
   slug: 'ester',
-  status: 'draft',
+  status: 'approved',
+  approvedOn: '2026-12-21',
   sections: {
     originalName: {
       summary: 'Ester; em hebraico, Hadassa',

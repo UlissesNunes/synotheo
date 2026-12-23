@@ -2,11 +2,12 @@ import { type BookStudy } from './BookStudy';
 
 /**
  * Estudo de Daniel. Linha doutrinária: Declaração de Fé da CGADB.
- * RASCUNHO: aguardando autorização de Ulisses (Regra 3).
+ * Autorizado por Ulisses em 2026-12-21 (Regra 3).
  */
 export const DANIEL_STUDY = {
   slug: 'daniel',
-  status: 'draft',
+  status: 'approved',
+  approvedOn: '2026-12-21',
   sections: {
     originalName: {
       summary: 'Daniyyel, “Deus é meu juiz”',
@@ -33,11 +34,6 @@ export const DANIEL_STUDY = {
           text: 'c. 530 a.C., depois do reinado de Ciro começar.',
           certainty: 'probable',
           references: ['Dn 10.1'],
-        },
-        {
-          label: 'Outra leitura',
-          text: 'A crítica moderna data o livro no séc. II a.C.; o SynoTheo segue a autoria de Daniel no séc. VI a.C.',
-          certainty: 'debated',
         },
       ],
     },

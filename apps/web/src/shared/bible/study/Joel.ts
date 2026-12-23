@@ -2,11 +2,12 @@ import { type BookStudy } from './BookStudy';
 
 /**
  * Estudo de Joel. Linha doutrinária: Declaração de Fé da CGADB.
- * RASCUNHO: aguardando autorização de Ulisses (Regra 3).
+ * Autorizado por Ulisses em 2026-12-21 (Regra 3).
  */
 export const JOEL_STUDY = {
   slug: 'joel',
-  status: 'draft',
+  status: 'approved',
+  approvedOn: '2026-12-21',
   sections: {
     originalName: {
       summary: 'Yo’el, “o Senhor é Deus”',
@@ -21,7 +22,7 @@ export const JOEL_STUDY = {
       ],
     },
     authorship: {
-      summary: 'Joel, filho de Petuel; data em debate',
+      summary: 'Joel, filho de Petuel; data incerta',
       facts: [
         {
           label: 'Autor',
@@ -31,7 +32,7 @@ export const JOEL_STUDY = {
         },
         {
           label: 'Data',
-          text: 'Em debate: no começo do reinado de Joás (c. 835 a.C.) ou depois do exílio (c. 400 a.C.).',
+          text: 'Duas propostas: no começo do reinado de Joás (c. 835 a.C.) ou depois do exílio (c. 400 a.C.).',
           certainty: 'debated',
         },
       ],
