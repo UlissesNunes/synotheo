@@ -110,7 +110,7 @@ export const NUMEROS_STUDY = {
           text: '“Nazireu”, o separado para Deus.',
           references: ['Nm 6.2'],
         },
-        { label: 'בָּרַךְ · barak', text: '“Abençoar”.', references: ['Nm 6.23–24', 'Nm 23.20'] },
+        { label: 'בָּרַךְ · barakh', text: '“Abençoar”.', references: ['Nm 6.23–24', 'Nm 23.20'] },
       ],
     },
     themes: {

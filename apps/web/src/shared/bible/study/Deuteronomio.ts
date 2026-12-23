@@ -124,12 +124,12 @@ export const DEUTERONOMIO_STUDY = {
       ],
     },
     keyWords: {
-      summary: 'Shema, ahav, torah, zakar',
+      summary: 'Shema, ahav, torah, zakhar',
       facts: [
         { label: 'שְׁמַע · shema', text: '“Ouve”.', references: ['Dt 6.4'] },
         { label: 'אָהַב · ahav', text: '“Amar”.', references: ['Dt 6.5', 'Dt 7.8'] },
         { label: 'תּוֹרָה · torah', text: '“Lei, instrução”.', references: ['Dt 1.5', 'Dt 31.9'] },
-        { label: 'זָכַר · zakar', text: '“Lembrar”.', references: ['Dt 8.2', 'Dt 8.18'] },
+        { label: 'זָכַר · zakhar', text: '“Lembrar”.', references: ['Dt 8.2', 'Dt 8.18'] },
       ],
     },
     themes: {
