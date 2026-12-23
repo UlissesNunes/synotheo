@@ -1,5 +1,13 @@
 import type { NextConfig } from 'next';
 
+import { BOOK_PARAM } from './src/features/hero/data/BookParam';
+import { BIBLE_BOOKS } from './src/shared/bible/BibleBooks';
+
+/**
+ * ATENÇÃO: o next.config.ts não entende o atalho @/ do tsconfig.
+ * Só importe daqui arquivos que usem imports relativos (./) ou nenhum import.
+ */
+
 /** `next build` e `next start` rodam como produção; `next dev`, não. */
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
 
@@ -41,6 +49,9 @@ const SECURITY_HEADERS = [
   },
 ] as const satisfies readonly { key: string; value: string }[];
 
+/** 'genesis|exodo|…|apocalipse': só um livro válido é reescrito; o resto fica na estante padrão. */
+const BOOK_SLUG_PATTERN = BIBLE_BOOKS.map((book) => book.slug).join('|');
+
 const nextConfig: NextConfig = {
   /**
    * NÃO REMOVER: é esta regra que processa o Tailwind (@theme, @utility, classes) no Turbopack.
@@ -61,6 +72,22 @@ const nextConfig: NextConfig = {
     if (!IS_PRODUCTION) return Promise.resolve([]);
 
     return Promise.resolve([{ source: '/:path*', headers: [...SECURITY_HEADERS] }]);
+  },
+
+  /**
+   * /?livro=hebreus entrega a versão estática /estante/hebreus, sem mudar o endereço.
+   * beforeFiles: roda antes de o Next procurar a página, senão a / (que existe) ganharia sempre.
+   */
+  rewrites() {
+    return Promise.resolve({
+      beforeFiles: [
+        {
+          source: '/',
+          has: [{ type: 'query', key: BOOK_PARAM, value: `(?<livro>${BOOK_SLUG_PATTERN})` }],
+          destination: '/estante/:livro',
+        },
+      ],
+    });
   },
 };
 

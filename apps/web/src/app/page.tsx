@@ -1,18 +1,9 @@
-import { BOOK_PARAM, HeroFooter, HeroHeader, HeroSection } from '@/features/hero';
+import { HomePage } from '@/features/hero';
 
-interface HomeProps {
-  readonly searchParams: Promise<Record<string, string | string[] | undefined>>;
-}
-
-/** Lê ?livro= no servidor: a estante já nasce no livro certo, sem pulo na tela. */
-export default async function Home({ searchParams }: HomeProps) {
-  const params = await searchParams;
-
-  return (
-    <>
-      <HeroHeader />
-      <HeroSection requestedBook={params[BOOK_PARAM]} />
-      <HeroFooter />
-    </>
-  );
+/**
+ * Página inicial estática: gerada no build e entregue pronta pela CDN, com a estante em Gênesis.
+ * Endereços com ?livro= válido são reescritos no next.config.ts para /estante/[livro].
+ */
+export default function Home() {
+  return <HomePage />;
 }

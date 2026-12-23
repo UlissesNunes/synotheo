@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 
-import { BOOK_PARAM } from '../data/RequestedBook';
+import { BOOK_PARAM } from '../data/BookParam';
 
 /**
- * O servidor já leu ?livro= e a estante abriu no livro certo.
+ * A reescrita do next.config.ts já entregou a versão estática do livro pedido em ?livro=.
  * Aqui o parâmetro só sai do endereço: daí em diante a estante é dona da própria posição.
  *
  * Roda num efeito porque, numa navegação por <Link>, o Next só atualiza a barra de

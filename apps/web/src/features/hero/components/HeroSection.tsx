@@ -23,7 +23,7 @@ import { ShelfCaption } from './ShelfCaption';
 const DEFAULT_INDEX = 0;
 
 interface HeroSectionProps {
-  /** Valor bruto de ?livro=, lido pelo servidor na page.tsx. */
+  /** Livro pedido em ?livro=, entregue pela rota estática /estante/[livro]. */
   readonly requestedBook?: string | readonly string[] | undefined;
 }
 
