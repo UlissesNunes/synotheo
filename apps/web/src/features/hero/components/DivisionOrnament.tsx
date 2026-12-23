@@ -24,8 +24,8 @@ export function DivisionOrnament({ division, className }: DivisionOrnamentProps)
 }
 
 /**
- * Provisório (Fase 10.1): divisões novas agrupadas com o desenho mais próximo
- * até o preview dos ornamentos próprios (Fase 10.3).
+ * Um símbolo por divisão, todos no mesmo traço: só contorno, espessura 3, pontas redondas,
+ * numa grade de 100 × 100. Quem chama define a cor (currentColor ou stroke).
  */
 export function OrnamentShape({ division }: { readonly division: BookDivision }) {
   switch (division) {
@@ -39,7 +39,6 @@ export function OrnamentShape({ division }: { readonly division: BookDivision })
         </>
       );
     case 'history':
-    case 'acts':
       // Muralha com portão
       return (
         <>
@@ -56,13 +55,20 @@ export function OrnamentShape({ division }: { readonly division: BookDivision })
         </>
       );
     case 'majorProphets':
-    case 'minorProphets':
-    case 'revelation':
       // Sol irradiando: a palavra que ilumina
       return (
         <>
           <circle cx="50" cy="50" r="14" />
           <path d="M50 14v12M50 74v12M14 50h12M74 50h12M25 25l8 8M67 67l8 8M75 25l-8 8M33 67l-8 8" />
+        </>
+      );
+    case 'minorProphets':
+      // Trombeta (shofar): "Tocai a trombeta em Sião" (Jl 2.1)
+      return (
+        <>
+          <path d="M16 72c24 6 46-4 58-34" />
+          <path d="M16 72l4 6" />
+          <path d="M74 38c-2-10 4-18 12-20l-2 14c-4 2-7 4-10 6z" />
         </>
       );
     case 'gospels':
@@ -73,14 +79,39 @@ export function OrnamentShape({ division }: { readonly division: BookDivision })
           <path d="M50 14v72M32 36h36" />
         </>
       );
+    case 'acts':
+      // Chama: o Pentecostes (At 2.3)
+      return (
+        <>
+          <path d="M50 14c4 14 22 24 22 44a22 22 0 0 1-44 0c0-12 6-20 12-26 1 8 4 12 8 14 2-12-1-20 2-32z" />
+          <path d="M50 56c3 6 9 9 9 16a9 9 0 0 1-18 0c0-7 6-10 9-16z" />
+        </>
+      );
     case 'paulineEpistles':
-    case 'generalEpistles':
       // Carta selada
       return (
         <>
           <path d="M24 18h42l10 10v54H24z" />
           <path d="M34 38h32M34 48h32M34 58h20" />
           <circle cx="62" cy="70" r="7" />
+        </>
+      );
+    case 'generalEpistles':
+      // Rolo: cartas circulares à Igreja dispersa (Tg 1.1; 1Pe 1.1)
+      return (
+        <>
+          <rect x="16" y="20" width="12" height="60" rx="6" />
+          <rect x="72" y="20" width="12" height="60" rx="6" />
+          <path d="M28 28h44M28 72h44M38 42h24M38 50h24M38 58h14" />
+        </>
+      );
+    case 'revelation':
+      // Coroa: o Cristo vencedor, com "muitos diademas" (Ap 19.12)
+      return (
+        <>
+          <path d="M20 70l6-38 14 16 10-26 10 26 14-16 6 38z" />
+          <path d="M20 80h60" />
+          <circle cx="50" cy="58" r="4" />
         </>
       );
     default:

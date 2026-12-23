@@ -6,26 +6,42 @@ export interface DivisionArt {
   readonly accent: string;
 }
 
-const LAW = { background: '#e9dcc3', ink: '#141414', accent: '#c2412d' } as const;
-const HISTORY = { background: '#1f3fb0', ink: '#f2ead8', accent: '#e9b949' } as const;
-/** Cinza grafite: escuro sem ser preto, e bem distinto do cobalto dos Históricos. */
-const PROPHETS = { background: '#3e4349', ink: '#f2ead8', accent: '#c2412d' } as const;
-const LETTERS = { background: '#e9dcc3', ink: '#1f3fb0', accent: '#141414' } as const;
+/**
+ * Paleta de serigrafia: poucas tintas, sempre as mesmas, combinadas de jeitos diferentes.
+ * Nenhuma divisão ganha uma cor fora desta lista; é isso que mantém a estante limpa.
+ */
+const INK = {
+  black: '#141414',
+  cobalt: '#1f3fb0',
+  vermilion: '#c2412d',
+  /** Escuro sem ser preto, e bem distinto do cobalto dos Históricos. */
+  graphite: '#3e4349',
+  /** Só do Apocalipse: mais fundo que o grafite dos Profetas, sem chegar ao preto. */
+  deepGraphite: '#2a2e33',
+  cream: '#f2ead8',
+  paper: '#e9dcc3',
+  /** Dourado suave: mesma matiz do anterior, menos croma; 5,0 de contraste com o cobalto. */
+  gold: '#dfc07a',
+} as const;
+
+/** O destaque pinta o ornamento e o nome original: vermelhão sobre grafite dava só 1,9. */
+const PROPHETS = { background: INK.graphite, ink: INK.cream, accent: INK.cream } as const;
+const LETTERS = { background: INK.paper, ink: INK.cobalt, accent: INK.black } as const;
 
 /**
- * Paleta de serigrafia: tinta preta, cobalto, vermelhão, grafite e creme.
- * Provisório (Fase 10.1): as divisões novas reaproveitam as cores das antigas
- * até o preview das cores próprias (Fase 10.3).
+ * Uma combinação por aba da estante. Divisões da mesma aba (Profetas, Cartas) dividem
+ * as cores e se distinguem pelo ornamento. O NT espelha o AT: Atos troca o fundo e a
+ * tinta dos Históricos; o Apocalipse aprofunda o grafite dos Profetas.
  */
 export const DIVISION_ART = {
-  pentateuch: LAW,
-  history: HISTORY,
-  poetry: { background: '#c2412d', ink: '#f2ead8', accent: '#141414' },
+  pentateuch: { background: INK.paper, ink: INK.black, accent: INK.vermilion },
+  history: { background: INK.cobalt, ink: INK.cream, accent: INK.gold },
+  poetry: { background: INK.vermilion, ink: INK.cream, accent: INK.black },
   majorProphets: PROPHETS,
   minorProphets: PROPHETS,
-  gospels: { background: '#f2ead8', ink: '#1f3fb0', accent: '#c2412d' },
-  acts: HISTORY,
+  gospels: { background: INK.cream, ink: INK.cobalt, accent: INK.vermilion },
+  acts: { background: INK.gold, ink: INK.cobalt, accent: INK.cobalt },
   paulineEpistles: LETTERS,
   generalEpistles: LETTERS,
-  revelation: PROPHETS,
+  revelation: { background: INK.deepGraphite, ink: INK.cream, accent: INK.gold },
 } as const satisfies Record<BookDivision, DivisionArt>;
