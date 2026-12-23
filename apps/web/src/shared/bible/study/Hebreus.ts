@@ -149,18 +149,12 @@ export const HEBREUS_STUDY = {
       ],
     },
     interpretation: {
-      summary: 'A apostasia e Melquisedeque',
+      summary: 'A apostasia, o desviado e Melquisedeque',
       facts: [
-        {
-          label: 'Hebreus 6.4–6 e 10.26',
-          text: 'A salvação é segura em Cristo, mas pode ser perdida pelo abandono deliberado da fé; as advertências são reais.',
-          references: ['Hb 6.4–6', 'Hb 10.26–29', 'Hb 3.12–14'],
-        },
-        {
-          label: 'O desviado que se arrepende',
-          text: 'O texto trata de quem rejeita a Cristo de forma deliberada e persistente. Quem se desviou e se arrepende é recebido por Deus.',
-          references: ['Lc 15.20–24', '1Jo 1.9', 'Tg 5.19–20'],
-        },
+        { label: 'A apostasia', text: 'Apostasia é rejeitar a Cristo de forma consciente, voluntária e definitiva, depois de ter conhecido a verdade e participado do Espírito Santo. O apóstata crucifica de novo o Filho de Deus, pisa-o, profana o sangue da aliança e ultraja o Espírito da graça. É impossível renová-lo para arrependimento, e não resta outro sacrifício pelo pecado: a salvação, segura em Cristo, é perdida. As advertências de Hebreus são reais.', certainty: 'certain', references: ['Hb 6.4–6', 'Hb 10.26–29', 'Hb 3.12–14'] },
+        { label: 'A blasfêmia contra o Espírito', text: 'Rejeitar conscientemente a obra do Espírito Santo, atribuindo-a ao diabo, não tem perdão, nem neste século nem no vindouro. A apostasia de Hebreus tem a mesma natureza: ultraja o Espírito da graça.', certainty: 'certain', references: ['Mt 12.31–32', 'Mc 3.28–30', 'Hb 10.29'] },
+        { label: 'O desviado não é apóstata', text: 'O desviado é o crente que caiu em pecado ou se afastou, mas não renegou a Cristo. Se ele se arrepende, Deus o recebe, como recebeu o filho pródigo e restaurou Pedro.', certainty: 'certain', references: ['Lc 15.20–24', 'Lc 22.31–32', 'Jo 21.15–17', 'Jr 3.22', 'Tg 5.19–20', '1Jo 1.9'] },
+        { label: 'Quem deseja voltar', text: 'Quem sente tristeza pelo pecado e deseja voltar a Deus não cometeu o pecado sem perdão: esse desejo é obra do próprio Espírito. “O que vem a mim de maneira nenhuma o lançarei fora.”', certainty: 'certain', references: ['Jo 16.8', '2Co 7.10', 'Jo 6.37'] },
         {
           label: 'Melquisedeque',
           text: 'Rei e sacerdote histórico, figura de Cristo, sacerdote eterno.',
