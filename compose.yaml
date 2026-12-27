@@ -1,0 +1,26 @@
+# Banco de DESENVOLVIMENTO do SynoTheo: roda só na sua máquina.
+# Produção fica no Neon (Postgres 18, São Paulo). Mantenha a mesma versão maior nos dois.
+name: synotheo
+
+services:
+  db:
+    image: postgres:18
+    container_name: synotheo-db
+    environment:
+      # Credenciais só de desenvolvimento: o banco aceita conexões apenas desta máquina.
+      POSTGRES_USER: synotheo
+      POSTGRES_PASSWORD: synotheo_dev
+      POSTGRES_DB: synotheo
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      # Postgres 18+: o volume vai em /var/lib/postgresql (e não mais em .../data).
+      - synotheo-db:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U synotheo -d synotheo']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  synotheo-db:
